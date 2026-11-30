@@ -1,6 +1,6 @@
 # age-tool 2.1 Plan
 
-age-tool 2.1 adds **encrypting a file with a password** instead of a key, a safe way to **keep a record of those passwords**, and a **Quit button**. The **Mac desktop app**, installed with Homebrew, follows as soon as the Apple Developer account is ready. It joins 2.1 if ready in time, otherwise 2.2.
+age-tool 2.1 adds **encrypting a file with a password** instead of a key, a safe way to **keep a record of those passwords**, and a **Quit button**. The **Mac desktop app**, installed with Homebrew, follows in **2.2**, once the Apple Developer account is ready (decided 2026-11-29; see D6).
 
 Milestones are done **in order**. Each one ends with its own tests passing and a working build, as in 2.0.
 
@@ -188,7 +188,7 @@ Opening a record returns the encrypted copy, so editing the readable part can't 
   - new screenshots
 - [x] **README:** the CLI guide, the security section (offline guessing and the record protection), and the settings file rule.
 - [ ] A short usability check of the password flow, ideally with the 2.0 usability tester.
-- [ ] `2.1.0-rc.1`, fixes, then `2.1.0` (merge `v2.1` into `master`, release from there).
+- [ ] `2.1.0-rc.1` (published 2026-11-27), fixes, then `2.1.0` (merge `v2.1` into `master`, release from there).
 
 **Progress (docs written):**
 - **User guide:**
@@ -212,9 +212,9 @@ Opening a record returns the encrypted copy, so editing the readable part can't 
 
 **Remaining:** the usability check of the password flow, `2.1.0-rc.1`, fixes, then `2.1.0`.
 
-## Milestone 7: Mac desktop app (2.1 if ready, otherwise 2.2)
+## Milestone 7: Mac desktop app (moved to 2.2)
 
-Depends on the Apple Developer account (organization enrolment, started 2026-11-27).
+Depends on the Apple Developer account. The owner is enrolling the business as an organization, which needs a D-U-N-S number first, so it will take some time. There's no rush: 2.1.0 ships without the Mac app (decided 2026-11-29). The `.app` build itself doesn't need the account and can be started at any time; only signing and notarization do.
 
 - [ ] **App bundle:** `age-tool.app` with:
   - the padlock icon
@@ -238,7 +238,7 @@ Depends on the Apple Developer account (organization enrolment, started 2026-11-
 | D3 | Suggested passwords | **Decided:** offered in the app and the CLI. **Word list decided:** the EFF short word list (1,295 words used; CC BY 3.0 US, credited in the README). Suggestions are 4 words plus a two-digit number and a special character, about 51 bits. |
 | D4 | Protecting saved records | **Decided:** age-encrypted to the user's own public keys, opened with a key passphrase. Never stored unprotected. Known limit, shown to users: forgetting the key passphrase loses the records too. |
 | D5 | Saving at run time | **Decided:** the user chooses each time. "Save it, protected by my key" is the default; "Don't save it" shows the password once with Copy and stores nothing. |
-| D6 | Mac app distribution | **Decided:** signed and notarized `.app`, installed by a Homebrew cask. Needs the Apple Developer account. |
+| D6 | Mac app distribution | **Decided:** signed and notarized `.app`, installed by a Homebrew cask. Needs the Apple Developer account (organization enrolment). **No interim unsigned or build-from-source version** (decided 2026-11-29): the Mac app waits for the account and ships in 2.2. |
 
 ## Progress
 
@@ -249,5 +249,5 @@ Depends on the Apple Developer account (organization enrolment, started 2026-11-
 | 3. Saved password records | ✅ Complete |
 | 4. CLI | ✅ Complete |
 | 5. Desktop app | ✅ Complete |
-| 6. Docs and 2.1.0 release | Docs written; usability check, rc.1 and 2.1.0 pending |
-| 7. Mac desktop app | Waiting for the Apple Developer account |
+| 6. Docs and 2.1.0 release | Docs written; **2.1.0-rc.1 published 2026-11-27**; owner testing, usability check and 2.1.0 pending |
+| 7. Mac desktop app | Moved to 2.2; waiting for the Apple Developer account |
