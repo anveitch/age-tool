@@ -21,7 +21,8 @@ import (
 )
 
 // showHome shows the home screen: three large actions, plus the activity
-// view. Files can also be dropped anywhere on the window.
+// view, desktop integration (Linux) and Quit. Files can also be dropped
+// anywhere on the window.
 func (g *gui) showHome() {
 	// bigButton makes a tall, clearly labelled action button
 	bigButton := func(label string, icon fyne.Resource, tapped func()) fyne.CanvasObject {
@@ -30,8 +31,8 @@ func (g *gui) showHome() {
 		return container.NewGridWrap(fyne.NewSize(360, 56), b)
 	}
 
-	intro := widget.NewLabel("Keep files private by encrypting them for a key. Only the matching private key, " +
-		"protected by its passphrase, can decrypt them.")
+	intro := widget.NewLabel("Keep files private by encrypting them for a key, or with a password. " +
+		"Only the matching private key, protected by its passphrase, or the password can decrypt them.")
 	intro.Wrapping = fyne.TextWrapWord
 
 	actions := container.NewVBox(
@@ -48,6 +49,10 @@ func (g *gui) showHome() {
 		integrate.Importance = widget.LowImportance
 		extras.Add(integrate)
 	}
+	// Quit, for people who don't know to close the window
+	quit := widget.NewButtonWithIcon("Quit", theme.LogoutIcon(), g.quit)
+	quit.Importance = widget.LowImportance
+	extras.Add(quit)
 	hint := widget.NewLabelWithStyle("Tip: you can also drop files onto this window.",
 		fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
 
