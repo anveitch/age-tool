@@ -187,8 +187,9 @@ Opening a record returns the encrypted copy, so editing the readable part can't 
   - the advice to write the key passphrase down and keep it somewhere physically safe
   - new screenshots
 - [x] **README:** the CLI guide, the security section (offline guessing and the record protection), and the settings file rule.
-- [ ] A short usability check of the password flow, ideally with the 2.0 usability tester.
-- [ ] `2.1.0-rc.1` (published 2026-11-27), fixes, then `2.1.0` (merge `v2.1` into `master`, release from there).
+- [ ] A short usability check of the password flow, ideally with the 2.0 usability tester. *Not done before 2.1.0 (owner's call, 2026-11-30, as for 2.0).*
+- [x] `2.1.0-rc.1` (published 2026-11-27); owner testing found no issues (2026-11-30).
+- [ ] `2.1.0`: notes in [docs/releases/2.1.0.md](docs/releases/2.1.0.md); merge `v2.1` into `master`, release from there.
 
 **Progress (docs written):**
 - **User guide:**
@@ -210,7 +211,7 @@ Opening a record returns the encrypted copy, so editing the readable part can't 
   - the upgrade notes mention the 2.1 menu change
 - **Screenshot tour:** shows the record and password-once dialogs over the home screen, so no other password appears behind them.
 
-**Remaining:** the usability check of the password flow, `2.1.0-rc.1`, fixes, then `2.1.0`.
+**Remaining:** release `2.1.0` from `master`. The usability check of the password flow is still open.
 
 ## Milestone 7: Mac desktop app (moved to 2.2)
 
@@ -249,5 +250,5 @@ Depends on the Apple Developer account. The owner is enrolling the business as a
 | 3. Saved password records | ✅ Complete |
 | 4. CLI | ✅ Complete |
 | 5. Desktop app | ✅ Complete |
-| 6. Docs and 2.1.0 release | Docs written; **2.1.0-rc.1 published 2026-11-27**; owner testing, usability check and 2.1.0 pending |
+| 6. Docs and 2.1.0 release | Docs written; 2.1.0-rc.1 published 2026-11-27; owner testing passed 2026-11-30; **2.1.0 release pending** (usability check not done) |
 | 7. Mac desktop app | Moved to 2.2; waiting for the Apple Developer account |
